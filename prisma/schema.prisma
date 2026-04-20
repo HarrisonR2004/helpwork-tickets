@@ -1,0 +1,64 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id               Int       @id @default(autoincrement())
+  username         String    @unique // Ej. Harrison.Rodriguez
+  password         String    
+  fullName         String    // Nombre completo 
+  company          String    // Empresa
+  position         String    // Cargo
+  department       String    // Departamento / Área (Desarrollo, Nomina, Soporte IT interno, Redes y Comunicaciones, Aplicativos y Software, Seguridad Interna)
+  role             String    // "ADMINISTRADOR", "AGENTE", "CLIENTE"
+  isActive         Boolean   @default(true)
+  createdTickets   Ticket[]  @relation("CreatedTickets")
+  assignedTickets  Ticket[]  @relation("AssignedTickets")
+  escalatedTickets Ticket[]  @relation("EscalatedTickets")
+  comments         Comment[]
+}
+
+model Ticket {
+  id                      Int       @id @default(autoincrement())
+  title                   String
+  description             String
+  status                  String    @default("ABIERTO")     // "ABIERTO", "EN_PROGRESO", "CERRADO"
+  priority                String    @default("LOW")
+  requestType             String    // Requerimiento, Incidencia, Fallo o error, Otro
+  requestedDepartment     String    // Departamento destino
+  fileUrl                 String?   // Para adjuntos del ticket inicial
+  createdAt               DateTime  @default(now())
+  dueDate                 DateTime  // Creada + 3 dias
+  updatedAt               DateTime  @updatedAt
+  reopenedAt              DateTime? // Timestamp for when the ticket was reopened
+  
+  creatorId               Int
+  creator                 User      @relation("CreatedTickets", fields: [creatorId], references: [id])
+  
+  assignedAgentId         Int?
+  assignedAgent           User?     @relation("AssignedTickets", fields: [assignedAgentId], references: [id])
+  
+  escalatedToId           Int?
+  escalatedTo             User?     @relation("EscalatedTickets", fields: [escalatedToId], references: [id])
+  
+  comments                Comment[]
+}
+
+model Comment {
+  id               Int       @id @default(autoincrement())
+  content          String
+  fileUrl          String?
+  createdAt        DateTime  @default(now())
+  
+  ticketId         Int
+  ticket           Ticket    @relation(fields: [ticketId], references: [id])
+  
+  authorId         Int
+  author           User      @relation(fields: [authorId], references: [id])
+}

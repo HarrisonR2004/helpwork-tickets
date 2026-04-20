@@ -1,0 +1,203 @@
+:root {
+  --primary: #4169E1;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --text-main: #000000;
+  --text-muted: #666666;
+  --border-color: #dddddd;
+  --sharp-edge: 0px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Formularios y Botones Rectos */
+button {
+  background-color: var(--primary);
+  color: var(--surface);
+  border: none;
+  padding: 14px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--sharp-edge) !important;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #2F4D9E;
+}
+
+input, select, textarea {
+  border: 1px solid var(--border-color);
+  padding: 12px;
+  font-size: 14px;
+  border-radius: var(--sharp-edge) !important;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+/* Layout General */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: #111;
+  color: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand {
+  padding: 24px;
+  border-bottom: 1px solid #222;
+}
+
+.sidebar-nav {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sidebar-link {
+  padding: 16px 24px;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+.sidebar-link:hover, .sidebar-link.active {
+  background-color: var(--primary);
+  color: var(--surface);
+}
+
+.main-content {
+  flex: 1;
+  padding: 40px;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Cards y Sombras Sutiles */
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  padding: 32px;
+  border-radius: var(--sharp-edge) !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.shadow-boost {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* Tablas Interactivas y Limpias */
+.interactive-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.interactive-table th {
+  background-color: #f9fafb;
+  color: #333;
+  padding: 16px;
+  font-size: 12px;
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: 2px solid #eee;
+  letter-spacing: 0.5px;
+}
+
+.interactive-table td {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+.interactive-table tbody tr:hover {
+  background-color: #fcfcfc;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: var(--sharp-edge) !important;
+  text-transform: uppercase;
+}
+.badge.abierto { background-color: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9;}
+.badge.en_progreso { background-color: #fff3e0; color: #e65100; border: 1px solid #ffe0b2;}
+.badge.cerrado { background-color: #eee; color: #555; border: 1px solid #ddd; }
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+.pulse-icon {
+  display: inline-block;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.monolith-btn {
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+
+.monolith-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.5s;
+}
+
+.monolith-btn:hover::after {
+  left: 100%;
+}
